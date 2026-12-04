@@ -1,0 +1,23 @@
+
+### Create a book
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "The Lord of the Rings",
+  "isbn": "9780618640157"
+}
+
+
+### Update a book
+PUT http://localhost:8080/api/books/3
+Content-Type: application/json
+
+{
+  "title": "The Lord of the Rings - Updated Edition",
+  "isbn": "9780618640157"
+}
+
+
+### Delete a book
+DELETE http://localhost:8080/api/books/3

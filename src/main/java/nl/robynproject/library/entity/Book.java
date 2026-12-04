@@ -35,6 +35,11 @@ public class Book {
         this.isbn = isbn;
     }
 
+    public void updateDetails(String title, String isbn) {
+        this.title = title;
+        this.isbn = isbn;
+    }
+
     public Long getId() {
         return id;
     }
