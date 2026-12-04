@@ -68,3 +68,39 @@ Content-Type: application/json
 
 ### Delete a member
 DELETE http://localhost:8080/api/members/3
+
+
+
+### Borrow an available book copy
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "memberId": 1,
+  "bookCopyId": 2
+}
+
+### Attempt to borrow an already borrowed book copy
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "memberId": 2,
+  "bookCopyId": 2
+}
+
+### Return a borrowed book
+PUT http://localhost:8080/api/loans/2/return
+
+
+### Attempt to return an already returned loan
+PUT http://localhost:8080/api/loans/2/return
+
+### Borrow the previously returned book copy again
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "memberId": 2,
+  "bookCopyId": 2
+}
