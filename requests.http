@@ -104,3 +104,81 @@ Content-Type: application/json
   "memberId": 2,
   "bookCopyId": 2
 }
+
+
+### Validation: create a book with a blank title (expect 400)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "isbn": "9780618640157"
+}
+
+
+### Validation: create a book with an invalid ISBN (expect 400)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "The Hobbit",
+  "isbn": "12345"
+}
+
+
+### Validation: register a member with an invalid email (expect 400)
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "not-an-email"
+}
+
+
+### Validation: borrow a book with a missing member ID (expect 400)
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "bookCopyId": 1
+}
+
+
+### Validation: borrow a book with a negative book copy ID (expect 400)
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "memberId": 1,
+  "bookCopyId": -1
+}
+
+
+### Malformed JSON: invalid request body (expect 400)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "The Hobbit",
+  "isbn":
+}
+
+
+### Resource not found: retrieve a non-existent book (expect 404)
+GET http://localhost:8080/api/books/99999
+
+
+### Resource not found: retrieve a non-existent member (expect 404)
+GET http://localhost:8080/api/members/99999
+
+
+### Business exception: borrow an already borrowed copy (expect 409)
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "memberId": 2,
+  "bookCopyId": 1
+}

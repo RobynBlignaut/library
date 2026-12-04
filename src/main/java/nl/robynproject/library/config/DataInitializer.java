@@ -65,7 +65,7 @@ public class DataInitializer {
                     member1,
                     hobbitCopy1,
                     loanDate,
-                    loanDate.plusDays(14));
+                    loanDate.plusDays(21));
 
             loanRepository.save(loan);
 

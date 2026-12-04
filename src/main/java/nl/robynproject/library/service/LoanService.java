@@ -5,6 +5,8 @@ import nl.robynproject.library.entity.CopyStatus;
 import nl.robynproject.library.entity.Loan;
 import nl.robynproject.library.entity.LoanStatus;
 import nl.robynproject.library.entity.Member;
+import nl.robynproject.library.exception.BusinessException;
+import nl.robynproject.library.exception.ResourceNotFoundException;
 import nl.robynproject.library.repository.BookCopyRepository;
 import nl.robynproject.library.repository.LoanRepository;
 import nl.robynproject.library.repository.MemberRepository;
@@ -37,14 +39,14 @@ public class LoanService {
 
         Member member = memberRepository.findById(memberId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Member not found"));
+                        new ResourceNotFoundException("Member not found"));
 
         BookCopy bookCopy = bookCopyRepository.findById(bookCopyId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Book copy not found"));
+                        new ResourceNotFoundException("Book copy not found"));
 
         if (bookCopy.getStatus() != CopyStatus.AVAILABLE) {
-            throw new IllegalStateException("Book copy is not available for borrowing");
+            throw new BusinessException("Book copy is not available for borrowing");
         }
 
         LocalDate loanDate = LocalDate.now();
@@ -63,10 +65,10 @@ public class LoanService {
 
         Loan loan = loanRepository.findById(loanId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Loan not found"));
+                        new ResourceNotFoundException("Loan not found"));
 
         if (loan.getStatus() != LoanStatus.ACTIVE) {
-            throw new IllegalStateException("Loan is not active and cannot be returned");
+            throw new BusinessException("Loan is not active and cannot be returned");
         }
 
         loan.setReturnDate(LocalDate.now());

@@ -3,6 +3,8 @@ package nl.robynproject.library.service;
 import nl.robynproject.library.dto.MemberRequest;
 import nl.robynproject.library.dto.MemberResponse;
 import nl.robynproject.library.entity.Member;
+import nl.robynproject.library.exception.BusinessException;
+import nl.robynproject.library.exception.ResourceNotFoundException;
 import nl.robynproject.library.repository.MemberRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,7 +37,7 @@ public class MemberService {
     public MemberResponse createMember(MemberRequest request) {
 
         if (memberRepository.findByEmail(request.email()).isPresent()) {
-            throw new IllegalArgumentException("A member with this email already exists");
+            throw new BusinessException("A member with this email already exists");
         }
 
         Member member = new Member(
@@ -57,7 +59,7 @@ public class MemberService {
                 .filter(existingMember ->
                         !existingMember.getId().equals(id))
                 .ifPresent(existingMember -> {
-                    throw new IllegalArgumentException("A member with this email already exists");
+                    throw new BusinessException("A member with this email already exists");
                 });
 
         member.updateDetails(
@@ -79,8 +81,7 @@ public class MemberService {
     private Member findMemberById(Long id) {
         return memberRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Member not found with id: " + id)
-                );
+                        new ResourceNotFoundException("Member not found with id: " + id));
     }
 
     private MemberResponse mapToResponse(Member member) {

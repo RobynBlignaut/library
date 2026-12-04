@@ -3,6 +3,7 @@ package nl.robynproject.library.service;
 import nl.robynproject.library.dto.BookRequest;
 import nl.robynproject.library.dto.BookResponse;
 import nl.robynproject.library.entity.Book;
+import nl.robynproject.library.exception.ResourceNotFoundException;
 import nl.robynproject.library.repository.BookRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -64,8 +65,7 @@ public class BookService {
     private Book findBookById(Long id) {
         return bookRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Book not found with id: " + id)
-                );
+                        new ResourceNotFoundException("Book not found with id: " + id));
     }
 
     private BookResponse mapToResponse(Book book) {
