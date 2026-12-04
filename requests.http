@@ -21,3 +21,50 @@ Content-Type: application/json
 
 ### Delete a book
 DELETE http://localhost:8080/api/books/3
+
+
+
+### Register a member
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "alice@example.com"
+}
+
+### Register a duplicate member
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+"firstName": "Another",
+"lastName": "Person",
+"email": "alice@example.com"
+}
+
+
+### Update a member
+PUT http://localhost:8080/api/members/3
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Williams",
+  "email": "alice@example.com"
+}
+
+### Update a member with email already in use
+PUT http://localhost:8080/api/members/3
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Williams",
+  "email": "john@example.com"
+}
+
+
+### Delete a member
+DELETE http://localhost:8080/api/members/3
